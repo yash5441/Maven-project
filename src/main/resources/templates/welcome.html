@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Welcome</title>
+    <style>
+        /* CSS Variables for theming */
+        :root {
+            /* Light Mode */
+            --background-color: #f0f2f5;
+            --text-color: #1a1a1a;
+            --navbar-bg: #1a73e8;
+            --navbar-text: white;
+            --logo-color: white;
+            --avatar-bg: #ffffff;
+            --avatar-text: #1a73e8;
+            --welcome-card-bg: white;
+            --welcome-heading-color: #1a73e8;
+            --welcome-text-color: #5f6368;
+            --logout-btn-bg: #ffffff;
+            --logout-btn-text: #1a73e8;
+            --logout-btn-hover-bg: #f1f3f4;
+            --box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            --toggle-bg: #ccc;
+            --toggle-circle: white;
+        }
+
+        body.dark-mode {
+            /* Dark Mode */
+            --background-color: #2c2c2c;
+            --text-color: #e0e0e0;
+            --navbar-bg: #3e3e3e;
+            --navbar-text: #e0e0e0;
+            --logo-color: #e0e0e0;
+            --avatar-bg: #555;
+            --avatar-text: #e0e0e0;
+            --welcome-card-bg: #3e3e3e;
+            --welcome-heading-color: #8ab4f8; /* Lighter blue for dark mode */
+            --welcome-text-color: #b0b0b0;
+            --logout-btn-bg: #555;
+            --logout-btn-text: #8ab4f8;
+            --logout-btn-hover-bg: #6a6a6a;
+            --box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            --toggle-bg: #555;
+            --toggle-circle: #a0a0a0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--background-color);
+            color: var(--text-color);
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .navbar {
+            background-color: var(--navbar-bg);
+            padding: 1rem 2rem;
+            color: var(--navbar-text);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: var(--box-shadow);
+            transition: background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--logo-color);
+            transition: color 0.3s ease;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .avatar {
+            width: 40px;
+            height: 40px;
+            background-color: var(--avatar-bg);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: var(--avatar-text);
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .main-content {
+            padding: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .welcome-card {
+            background-color: var(--welcome-card-bg);
+            border-radius: 8px;
+            padding: 3rem;
+            box-shadow: var(--box-shadow);
+            margin-bottom: 2rem;
+            text-align: center;
+            transition: background-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .welcome-card h2 {
+            font-size: 2.5rem;
+            color: var(--welcome-heading-color);
+            margin-bottom: 1rem;
+            transition: color 0.3s ease;
+        }
+
+        .welcome-card p {
+            font-size: 1.2rem;
+            color: var(--welcome-text-color);
+            transition: color 0.3s ease;
+        }
+
+        .logout-btn {
+            background-color: var(--logout-btn-bg);
+            color: var(--logout-btn-text);
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .logout-btn:hover {
+            background-color: var(--logout-btn-hover-bg);
+        }
+
+        /* Dark/Light Mode Toggle Switch */
+        .theme-switch-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .theme-switch {
+            display: inline-block;
+            height: 24px;
+            position: relative;
+            width: 48px;
+        }
+
+        .theme-switch input {
+            display: none;
+        }
+
+        .slider {
+            background-color: var(--toggle-bg);
+            bottom: 0;
+            cursor: pointer;
+            left: 0;
+            position: absolute;
+            right: 0;
+            top: 0;
+            transition: .4s;
+            border-radius: 34px;
+        }
+
+        .slider:before {
+            background-color: var(--toggle-circle);
+            bottom: 4px;
+            content: "";
+            height: 16px;
+            left: 4px;
+            position: absolute;
+            width: 16px;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider {
+            background-color: var(--toggle-bg); /* Stays the same as dark mode handles the change */
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(24px);
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">Dashboard</div>
+        <div class="user-profile">
+            <div class="theme-switch-wrapper">
+                <span>Light</span>
+                <label class="theme-switch" for="checkbox">
+                    <input type="checkbox" id="checkbox" />
+                    <div class="slider round"></div>
+                </label>
+                <span>Dark</span>
+            </div>
+            <div class="avatar" th:text="${#strings.substring(#authentication.name,0,1).toUpperCase()}">U</div>
+            <span th:text="${#authentication.name}">User</span>
+            <form th:action="@{/logout}" method="post" style="margin-left: 1rem;">
+                <button type="submit" class="logout-btn">Logout</button>
+            </form>
+        </div>
+    </nav>
+
+    <div class="main-content">
+        <div class="welcome-card">
+            <h2>Welcome back, <span th:text="${#authentication.name}">User</span>!</h2>
+            <p>We're glad to see you again</p>
+        </div>
+    </div>
+
+    <script>
+        const checkbox = document.getElementById('checkbox');
+        const body = document.body;
+
+        // Check for saved theme preference in localStorage
+        const currentTheme = localStorage.getItem('theme');
+        if (currentTheme) {
+            body.classList.add(currentTheme);
+            if (currentTheme === 'dark-mode') {
+                checkbox.checked = true;
+            }
+        }
+
+        checkbox.addEventListener('change', () => {
+            if (checkbox.checked) {
+                body.classList.add('dark-mode');
+                localStorage.setItem('theme', 'dark-mode');
+            } else {
+                body.classList.remove('dark-mode');
+                localStorage.setItem('theme', 'light-mode');
+            }
+        });
+    </script>
+</body>
+</html>
